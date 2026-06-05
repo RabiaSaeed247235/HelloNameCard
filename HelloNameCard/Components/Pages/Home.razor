@@ -1,0 +1,31 @@
+@page "/"
+
+<PageTitle>Hello Name Card</PageTitle>
+
+<section class="greeting-card">
+    <p class="small-heading">PERSONAL GREETING</p>
+    <h1>Say hello</h1>
+    <p class="description">Enter your name below to see your greeting.</p>
+
+    <label for="nameInput">Your name</label>
+    <input id="nameInput"
+           type="text"
+           placeholder="Type your name"
+           autocomplete="given-name"
+           maxlength="40"
+           @bind="personName"
+           @bind:event="oninput" />
+
+    <div class="message" aria-live="polite">
+        <span class="message-label">GREETING</span>
+        <p>@GreetingMessage</p>
+    </div>
+</section>
+
+@code {
+    private string personName = string.Empty;
+
+    private string GreetingMessage => string.IsNullOrWhiteSpace(personName)
+        ? "Hello, friend!"
+        : $"Hello, {personName.Trim()}!";
+}
